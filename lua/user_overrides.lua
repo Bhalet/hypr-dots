@@ -9,6 +9,7 @@ local configHome = os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") ..
 local hyprDir = configHome .. "/hypr"
 local systemDir = hyprDir .. "/configs"
 local userDir = configHome .. "/hypr/usrConf"
+local animationFile = "00-default.lua"
 
 
 local function load_optional(path)
@@ -58,6 +59,9 @@ for _, file in ipairs(user_files) do
     loaded_user_split = true
   end
 end
+
+load_optional(hyprDir .. "/animations" .. "/" .. animationFile)
+
 if not loaded_user_split then
   load_optional(userDir .. "/user_overrides.lua") -- legacy single-file support
 end
