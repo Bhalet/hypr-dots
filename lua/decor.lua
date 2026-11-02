@@ -3,9 +3,17 @@
 -- ===========
 
 
--- Sourcing Colour (Lets hope it works) 
-local stateDir = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
-dofile(stateDir .. "/wallust-hyprland.lua")
+-- ==============
+-- Color Examples
+-- #64748B -- Muted slate
+-- #A78BFA -- Soft lavender
+-- #7DD3FC -- Ice blue
+-- #A3B18A -- Sage
+-- #D6A6E8 -- Dusty pink
+-- #E5C07B -- Warm amber
+-- #80CBC4 -- Teal
+-- #C0CAF5 -- Periwinkle
+
 
 -- Start here
 hl.config({
@@ -14,9 +22,9 @@ hl.config({
   general = {
     border_size = 1,
     gaps_in = 2,
-    gap_out = 4,
-    col = {activeborder = colour12, inactive_border = colour10,},
-  }
+    gaps_out = 4,
+    col = {active_border = 0xa78bfaee, inactive_border = 0x64748baa,},
+  },
 
   decoration = {
     rounding = 5,
@@ -29,39 +37,34 @@ hl.config({
     dim_strength = 0.1,
     dim_special = 0.8,
 
-    motion_blur.enable = false
-    wobble.enable = false
+    motion_blur = {enabled = false},
+    wobble = {enabled = false},
 
     shadow = {
       enabled = false,
       range = 3,
-      render_power = 1
+      render_power = 1,
 
-      colour = "colour12"
-      colour_inactive = "colour10"
-    }
+      color = 0x7dd3fcee,
+      color_inactive = 0x64748baa,
+    },
 
     blur = {
-      enable = true,
+      enabled = true,
+      variant = kawase,
       size = 4,
       passes = 2,
+      brightness = 1,
+      contrast = 1,
+      noise = 0,
       ignore_opacity = true,
-      new_optimisations = true,
+      new_optimizations = true,
       special = true,
       popups = true,
       input_methods = false,
 
-    }
-  }
-
-  group = {
-    col.border_active = "color15"
-    
-    groupbar = {
-      col.active = "colour0"
-    }
-  
-  }
+    },
+  },
 
 
 })

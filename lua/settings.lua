@@ -16,7 +16,7 @@ hl.config({
   	layout = "dwindle",
   },
   dwindle = {
-	  preserve_spit = true,
+	  preserve_split = true,
   	smart_split = false,
   },
   master = {
@@ -37,10 +37,10 @@ hl.config({
   input = {
 
 	  -- Keyboard
-	  kb_layput = "us",
+	  kb_layout = "us",
 	  kb_variant = "",
 	  kb_model ="",
-	  kb_opttions = "",
+	  kb_options = "",
 	  kb_rules = "",
 	  repeat_rate = 50,
 	  repeat_delay = 300,
@@ -51,14 +51,15 @@ hl.config({
   	left_handed = false,
 	  accel_profile = "flat",
   	--"flat" or "adaptive" or "" (EMPTY) means libinput's default mode
-	  follow_mouse = 1,         --smoothness ig
+	  follow_mouse = 2,         -- cursor movement = cs, focus = fcs
+    --0 cm not change fcs, 1 cm always change fcs, 2 cfcs detach from keybrd fcs
   	float_switch_override_focus = false,
 
     touchpad = {
 	    disable_while_typing = true,
 	    natural_scroll = true,   --true opposite, false for same direction
 	    clickfinger_behavior = false,
-	    tap-to-click = true,
+	    tap_to_click = true,
 	    drag_lock = true,
 	  },
 
@@ -78,12 +79,12 @@ hl.config({
     enable_hyprcursor = false,
     warp_on_change_workspace = 2,
     inactive_timeout = 10,
-    no_warp = true,
+    no_warps = true,
     warp_on_change_workspace = 2, --0 (Disabled), 1 (Enabled), 2 (Force) 
-  }
+  },
 
   -- Dont know about these 
-  gesture = {
+  gestures = {
   	workspace_swipe_distance = 300,
   	workspace_swipe_touch = false,
   	workspace_swipe_invert = true,
@@ -99,10 +100,10 @@ hl.config({
 })
 
 
-hl.gesture({ finger = 3, direction = "horizontal", action = "workspace" })
-hl.gesture({ finger = 3, direction = "up", mods = "SUPER", action = "fullscreen" })
-hl.gesture({ finger = 3, direction = "down", mods = "ALT", action = "close" })
-hl.gesures({ finger = 3, direction = "vertical" action = "cursor_zoom", zoom_level = 1, mode = "live" })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 3, direction = "up", mods = "SUPER", action = "fullscreen" })
+hl.gesture({ fingers = 3, direction = "down", mods = "ALT", action = "close" })
+hl.gesture({ fingers = 3, direction = "vertical", action = "cursor_zoom", zoom_level = 1, mode = "live" })
 
 
 -- Others
@@ -114,21 +115,21 @@ hl.config({
     vrr = 2,
     mouse_move_enables_dpms = true,
     key_press_enables_dpms = true,
-    enable_swallow = true,
+    enable_swallow = false,
     swallow_regex = "^(terminal)$",
     focus_on_activate = false,
     initial_workspace_tracking = 0,
     middle_click_paste = false,
     enable_anr_dialog = true,     --Application not Responding (ANR)
     anr_missed_pings = 12,        --ANR Threshold, default 5
-  }
+  },
 
   ecosystem = {
     no_update_news = false,
     no_donation_nag = true,
     enforce_permissions = false,
     --enabling it will require to make a config which need to state certain permision to certain binary
-  }
+  },
 
 })
 
@@ -140,16 +141,18 @@ hl.config({
     enabled = true,
     use_nearest_neighbor = true,
     force_zero_scaling = true,
-  }
+  },
 
-  opengl.nvidia_anti_flicker = true,
+  opengl = {
+    nvidia_anti_flicker = true,
+  },
 
   render = {
     direct_scanout = 1,
     cm_auto_hdr = 1,              --1 for `cm, hdr`, 2 for `cm, hdredid`
     new_render_scheduling = false,--triple buffering
-  }
+  },
 
-}),
+})
 
 

@@ -20,8 +20,8 @@ end
 DEFAULTS.edit = "vim"
 --DEFAULTS.visual = "vim"
 DEFAULTS.term = "kitty"
-DEFAULTS.files = "nemo"
-DEFAULTS.mail = "thunar"
+DEFAULTS.files = "dolphin"
+DEFAULTS.mail = "thunderbird"
 DEFAULTS.search_engine = "https://www.google.com/search?q={}"
 
 

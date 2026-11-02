@@ -33,11 +33,12 @@ end
 -- I dont know what the comments above mean
 
 load_module("settings")
-load_module("user_defaults")
-load_module("user_overrides")
+load_module("user_default")
 load_module("monitors")
-load_module("workspaces")
+load_module("startup")
 load_module("env_variables")
 load_module("decor")
-load_module("window_rule")
+load_module("window_rules")
+load_module("user_overrides")
+
 

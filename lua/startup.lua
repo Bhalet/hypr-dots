@@ -3,29 +3,40 @@
 -- =========================
 
 
--- Defining variables
-local scriptDir = "$HOME/.config/hypr/scripts"
-local Userscripts = "$HOME/.config/hypr/UserScripts"
 
+local user_startup_helper = nil
+do
+  local source = (debug.getinfo(1, "S") or {}).source or ""
+  local source_path = source:match("^@(.+)$")
+  local source_dir = source_path and source_path:match("^(.*)/[^/]+$") or nil
+  local home = os.getenv("HOME") or ""
+  local candidate_paths = {
+    source_dir and (source_dir .. "/../lua/user_startup_helper.lua") or nil,
+    home ~= "" and (home .. "/.config/hypr/lib/user_startup_helper.lua") or nil,
+  }
 
--- Whatever Progenitor has got
-local function shell_quote(value)
-  return "'" .. tostring(value):gsub("'", "'\\''") .. "'"
+  local tried_paths = {}
+  for _, helper_path in ipairs(candidate_paths) do
+    if helper_path then
+      table.insert(tried_paths, helper_path)
+      local f = io.open(helper_path, "r")
+      if f then
+        f:close()
+        local loaded_ok, loaded_helpers = pcall(dofile, helper_path)
+        if loaded_ok and type(loaded_helpers) == "table" and loaded_helpers.exec_once then
+          user_startup_helper = loaded_helpers
+          break
+        end
+      end
+    end
+  end
+
+  if not user_startup_helper then
+    error("Failed to load user_startup_helper.lua from: " .. table.concat(tried_paths, ", "))
+  end
 end
-local function exec_once(cmd)
-  -- Why this wrapper exists:
-  -- 1) Enforce once-per-Hypr-session startup behavior using marker files.
-  -- 2) Avoid startup race conditions by waiting for Wayland/Hypr sockets.
-  -- 3) Capture per-command logs to simplify troubleshooting in user setups.
 
-  local key = cmd:gsub("[^%w_.-]", "_"):sub(1, 80)
-  local marker = "/tmp/hypr-lua-exec-once-" .. session .. "-" .. key
-  local log = "/tmp/hypr-lua-startup-" .. key .. ".log"
-  local readiness = "runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}; export XDG_RUNTIME_DIR=\"$runtime\"; for _ in $(seq 1 200); do if [ -n \"$WAYLAND_DISPLAY\" ] && [ -S \"$runtime/$WAYLAND_DISPLAY\" ]; then break; fi; for sock in \"$runtime\"/wayland-[0-9]*; do [ -S \"$sock\" ] || continue; case \"$(basename \"$sock\")\" in *awww*) continue ;; esac; export WAYLAND_DISPLAY=\"$(basename \"$sock\")\"; break 2; done; sleep 0.1; done; if [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hypr_sock=\"$runtime/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock\"; for _ in $(seq 1 200); do [ -S \"$hypr_sock\" ] && break; sleep 0.1; done; fi"
-  local inner = readiness .. "; " .. cmd
-  local script = "[ -e " .. shell_quote(marker) .. " ] || { touch " .. shell_quote(marker) .. " && sh -lc " .. shell_quote(inner) .. " >>" .. shell_quote(log) .. " 2>&1 & }"
-  os.execute("sh -lc " .. shell_quote(script))
-end
+local exec_once = user_startup_helper.exec_once
 
 
 
@@ -57,7 +68,7 @@ local startup_list = {
 
 
 local function run_startup_commands()
-  for _, cmd in ipairs(startup_commands) do
+  for _, cmd in ipairs(startup_list) do
     exec_once(cmd)
   end
 end

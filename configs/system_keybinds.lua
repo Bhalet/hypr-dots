@@ -11,25 +11,13 @@
 -- bind("SUPER", "Z", exec_cmd("thunar"), { description = "Open file manager" })
 
 local dsp = hl.dsp or hl
-local function resolve_cmd(cmd)
-  local defaults = rawget(_G, "KOOLDOTS_DEFAULTS") or {}
-  local resolved_term = defaults.term or os.getenv("TERMINAL") or "kitty"
-  local resolved_files = defaults.files or "thunar"
-  local resolved_edit = defaults.edit or os.getenv("EDITOR") or "nano"
-  cmd = tostring(cmd)
-  cmd = cmd:gsub("%$term", resolved_term)
-  cmd = cmd:gsub("%$files", resolved_files)
-  cmd = cmd:gsub("%$edit", resolved_edit)
-  return cmd
-end
 
 local function exec_cmd(cmd)
-  local resolved = resolve_cmd(cmd)
   if dsp and dsp.exec_cmd then
-    return dsp.exec_cmd(resolved)
+    return dsp.exec_cmd(cmd)
   end
   return function()
-    hl.exec_cmd(resolved)
+    hl.exec_cmd(cmd)
   end
 end
 
@@ -283,29 +271,11 @@ bind(
 )
 bind("SUPER", "B", exec_cmd('xdg-open "https://"'), { description = "open default browser" })
 bind("SUPER", "A", exec_cmd("$HOME/.config/hypr/scripts/OverviewToggle.sh"), { description = "desktop overview" })
-bind(
-  "SUPER",
-  "Return",
-  exec_cmd("$HOME/.config/hypr/scripts/LaunchTerminal.sh '$term'"),
-  { description = "Open terminal" }
-)
-bind(
-  "SUPER",
-  "E",
-  exec_cmd("$HOME/.config/hypr/scripts/LaunchFileManager.sh '$files' '$term'"),
-  { description = "file manager" }
-)
-bind("SUPER", "C", exec_cmd("$HOME/.config/hypr/scripts/rofi-ssh-menu.sh"), { description = "SSH session manager" })
-bind(
-  "SUPER",
-  "T",
-  exec_cmd("$HOME/.config/hypr/scripts/ThemeChanger.sh"),
-  { description = "Global theme switcher using Wallust" }
-)
+bind("SUPER", "Return", exec_cmd(DEFAULTS.term), { description = "Open Terminal" })
+bind("SUPER","E", exec_cmd(DEFAULTS.files),{ description = "file manager" })
 bind("SUPER", "H", exec_cmd("$HOME/.config/hypr/scripts/KeyHints.sh"), { description = "help / cheat sheet" })
 bind("SUPER ALT", "R", exec_cmd("$HOME/.config/hypr/scripts/Refresh.sh"), { description = "refresh bar and menus" })
 bind("SUPER ALT", "E", exec_cmd("$HOME/.config/hypr/scripts/RofiEmoji.sh"), { description = "emoji menu" })
-bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/scripts/RofiSearch.sh"), { description = "web search" })
 bind(
   "SUPER CTRL",
   "S",
@@ -491,7 +461,6 @@ bind(
 bind("SUPER CTRL", "Return", dispatch("layoutmsg", "swapwithmaster"), { description = "swap with master" })
 bind("SUPER SHIFT", "I", dispatch("layoutmsg", "togglesplit"), { description = "toggle split (dwindle)" })
 bind("SUPER", "P", dispatch("pseudo", ""), { description = "toggle pseudo (dwindle)" })
-bind("SUPER", "M", exec_cmd("hyprctl dispatch splitratio 0.3"), { description = "set split ratio 0.3" })
 bind(
   "SUPER ALT",
   "1",
