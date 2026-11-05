@@ -23,7 +23,7 @@ hl.config({
     border_size = 1,
     gaps_in = 2,
     gaps_out = 4,
-    col = {active_border = 0xa78bfaee, inactive_border = 0x64748baa,},
+    col = {active_border = 0x80CBC4ff, inactive_border = 0x64748baa,},
   },
 
   decoration = {

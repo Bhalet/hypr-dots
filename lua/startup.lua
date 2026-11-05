@@ -44,7 +44,7 @@ local exec_once = user_startup_helper.exec_once
 local startup_list = {
 
   -- Wallpaper
-  "aww-daemon --format xrgb",
+  "awww-daemon --format xrgb",
 
   -- Startup
   "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
@@ -53,7 +53,7 @@ local startup_list = {
   -- Startup apps
   "nm-applet --indicator",
   "swaync",
-  "bluman-applet",
+  "blueman-applet",
   "waybar",
   "fcitx5 -d",  
 
@@ -61,9 +61,9 @@ local startup_list = {
   "wl-paste --type text --watch cliphist store",
   "wl-paste --type image --watch cliphist store",
 
- -- GTK
-  "gsettings set org.gnome.desktop.interface gtk-theme Breeze-Dark",
-  "gsettings set org.gnome.desktop.interface color-scheme \"prefer-dark\" ", 
+  -- GTK
+  -- "gsettings set org.gnome.desktop.interface gtk-theme Breeze-Dark",
+  -- "gsettings set org.gnome.desktop.interface color-scheme \"prefer-dark\" ", 
 }
 
 

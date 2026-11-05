@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # This script for selecting wallpapers (SUPER W)
 
 # WALLPAPERS PATH
@@ -19,7 +19,7 @@ iDIRi="${XDG_CONFIG_HOME:-$HOME/.config}/swaync/icons"
 # swww/awww transition config
 FPS=60
 TYPE="random"
-DURATION=2
+DURATION=1
 BEZIER=".43,1.19,1,.4"
 if [[ "$WWW_CMD" == "swww" || "$WWW_CMD" == "awww" ]]; then
   SWWW_PARAMS=(--transition-fps "$FPS" --transition-type "$TYPE" --transition-duration "$DURATION" --transition-bezier "$BEZIER")
@@ -35,7 +35,7 @@ if ! command -v bc &>/dev/null; then
 fi
 
 # Variables
-rofi_theme="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/rofi/config-wallpaper.rasi"
+rofi_theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/config-wallpaper.rasi"
 focused_monitor=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
 
 per_monitor_wallpaper_current="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/wallpaper_effects/.wallpaper_current_${focused_monitor}"

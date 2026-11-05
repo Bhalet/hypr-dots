@@ -121,7 +121,7 @@ hl.config({
     initial_workspace_tracking = 0,
     middle_click_paste = false,
     enable_anr_dialog = true,     --Application not Responding (ANR)
-    anr_missed_pings = 12,        --ANR Threshold, default 5
+    anr_missed_pings = 7,        --ANR Threshold, default 5
   },
 
   ecosystem = {

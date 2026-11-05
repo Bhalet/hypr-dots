@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Wallpaper command selector (awww preferred, swww fallback)
 
 if command -v awww >/dev/null 2>&1; then
