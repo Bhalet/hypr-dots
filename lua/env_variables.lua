@@ -12,6 +12,7 @@ hl.env("CLUTTER_BACKEND", "wayland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("XDG_DATA_HOME", os.getenv("HOME") .. "/.local/share/")
 
 -- Look at ~/.local/bin first
 -- hl.env("PATH", "$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/sbin")
@@ -36,8 +37,8 @@ hl.env("ANI_CLI_PLAYER", "1")
 -- Cursors
 hl.env("XCURSOR_THEME", "Miku_Cursor")
 hl.env("XCURSOR_SIZE", "48")
-hl.env("HYPRCURSOR_THEME", "")
-hl.env("HYPRCURSOR_SIZE", "")
+hl.env("HYPRCURSOR_THEME", "Miku_Cursor")
+hl.env("HYPRCURSOR_SIZE", "48")
 
 -- Firefox
 hl.env("MOZ_ENABLE_WAYLAND", "1")

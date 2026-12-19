@@ -76,7 +76,7 @@ hl.config({
   cursor = {
     sync_gsettings_theme = true,
     no_hardware_cursors = 2,
-    enable_hyprcursor = false,
+    enable_hyprcursor = true,
     warp_on_change_workspace = 2,
     inactive_timeout = 10,
     no_warps = true,
@@ -129,6 +129,10 @@ hl.config({
     no_donation_nag = true,
     enforce_permissions = false,
     --enabling it will require to make a config which need to state certain permision to certain binary
+  },
+
+  debug = {
+    disable_logs = true,
   },
 
 })

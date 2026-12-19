@@ -358,6 +358,12 @@ bind(
   ),
   { description = "zoom out" }
 )
+bind(
+  "SUPER SHIFT",
+  "R",
+  exec_cmd("hyprctl reload"),
+  { description = "Reload Hyprland (configs)" }
+)
 bind("SUPER CTRL ALT", "B", exec_cmd("pkill -SIGUSR1 waybar"), { description = "toggle waybar on/off" })
 bind("SUPER CTRL", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarStyles.sh"), { description = "waybar styles menu" })
 bind("SUPER ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarLayout.sh"), { description = "waybar layout menu" })
