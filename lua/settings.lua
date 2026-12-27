@@ -51,9 +51,13 @@ hl.config({
   	left_handed = false,
 	  accel_profile = "flat",
   	--"flat" or "adaptive" or "" (EMPTY) means libinput's default mode
-	  follow_mouse = 2,         -- cursor movement = cs, focus = fcs
+	  follow_mouse = 2,         -- cursor movement = cm, focus = fcs
     --0 cm not change fcs, 1 cm always change fcs, 2 cfcs detach from keybrd fcs
   	float_switch_override_focus = false,
+
+    --Kando
+    special_fallthrough = true, -- having only floating windows in the special workspace will not block focusing windows in the regular workspace.
+    focus_on_close = 1, -- focus will shift to the window under the cursor
 
     touchpad = {
 	    disable_while_typing = true,

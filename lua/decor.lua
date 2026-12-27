@@ -15,19 +15,36 @@
 -- #C0CAF5 -- Periwinkle
 
 
+local home = os.getenv("HOME") or ""
+local helper_path = home .. "/.config/hypr/lib/user_decorations_helper.lua"
+local ok, helper = pcall(dofile, helper_path)
+local wallust = (ok and helper and helper.load_wallust_colors)
+  and helper.load_wallust_colors(home .. "/.config/hypr/wallust/wallust-hyprland.conf")
+  or {}
+
+local active_col = wallust.color12 or "0x80CBC4ff"
+local inactive_col = wallust.color10 or "0x64748ba"
+
+local has_option = (ok and helper and helper.has_config_option) or function()
+  return false
+end
+
 -- Start here
 hl.config({
 
   -- Basic Border and spacing
   general = {
     border_size = 1,
-    gaps_in = 2,
-    gaps_out = 4,
-    col = {active_border = 0x80CBC4ff, inactive_border = 0x64748baa,},
+    gaps_in = 1,
+    gaps_out = 2,
+    col = 
+    {active_border = active_col,
+    inactive_border = inactive_col,
+    },
   },
 
   decoration = {
-    rounding = 5,
+    rounding = 4,
     
     active_opacity = 1.0,
     inactive_opacity = 0.9,

@@ -39,6 +39,18 @@ load_module("startup")
 load_module("env_variables")
 load_module("decor")
 load_module("window_rules")
+-- keybind_index must load before user_overrides, which loads every keybind file:
+-- it records binds by hooking hl.bind, so it can only see the ones registered
+-- after it. See lua/keybind_index.lua.
+load_module("keybind_index")
 load_module("user_overrides")
+
+-- Every keybind file has been loaded by now, so render the list the rofi menu
+-- reads. KeyBinds.sh re-renders through `hyprctl eval` before it runs, so a
+-- failure here costs the bootstrap file, not the menu.
+local keybind_index = rawget(_G, "KOOLDOTS_KEYBIND_INDEX")
+if keybind_index and keybind_index.write_cache then
+  pcall(keybind_index.write_cache, keybind_index)
+end
 
 

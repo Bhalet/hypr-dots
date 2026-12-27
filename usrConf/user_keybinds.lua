@@ -69,7 +69,13 @@ end
 bind("SUPER", "T", exec_cmd(DEFAULTS.term), { description = "Open Terminal" })
 bind("SUPER", "S", exec_cmd("swaync-client -t"), { description = "Show/hide swaync notifications" })
 bind("SUPER", "F", exec_cmd("firefox"), { description = "Open Firefox"})
-bind("SUPER", "M", exec_cmd("strawberry -t"), { description = "play-pause strawberry player"})
-bind("SUPER", "O", exec_cmd("osu-lazer"))
+bind("SUPER", "M", exec_cmd("strawberry -t"), { description = "play-pause strawberry player" })
+bind("SUPER", "O", exec_cmd("osu-lazer"), { description = "Launch osu-lazer (the rhythm game)" })
 bind("SUPER", "C", exec_cmd("code"), { description = "Open VS Code" })
-bind("SUPER", "R", exec_cmd("$HOME/.config/hypr/scripts/Dictionary.sh"), { description = "Open rofi dictionary: requires sdcv, jr, w3m" })
+bind(
+  "SUPER", "R", exec_cmd("$HOME/.config/hypr/scripts/Dictionary.sh"),
+  { description = "Open rofi dictionary: requires sdcv, jr, w3m" }
+)
+bind("SUPER", "A", exec_cmd("kando -m quick-access"), { description = "Kando menu" })
+
+

@@ -1,39 +1,31 @@
 #!/bin/bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# Wallust Colors for current wallpaper
+set -u
 
-# Define the path to the awww cache directory
-cache_dir="$HOME/.cache/awww/"
+image_path="${1:-}"
+cache_dir="$HOME/.cache/awww"
+current_monitor=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
+[ -n "$current_monitor" ] || { echo "no focused monitor" >&2; exit 1; }
 
-# Get a list of monitor outputs
-monitor_outputs=($(ls "$cache_dir"))
-
-# Initialize a flag to determine if the ln command was executed
-ln_success=false
-
-# Get current focused monitor
-current_monitor=$(hyprctl monitors | awk '/^Monitor/{name=$2} /focused: yes/{print name}')
-echo $current_monitor
-# Construct the full path to the cache file
-cache_file="$cache_dir$current_monitor"
-echo $cache_file
-# Check if the cache file exists for the current monitor output
-if [ -f "$cache_file" ]; then
-    # Get the wallpaper path from the cache file
-    wallpaper_path=$(grep -v 'Lanczos3' "$cache_file" | head -n 1)
-    echo $wallpaper_path
-    # symlink the wallpaper to the location Rofi can access
-    if ln -sf "$wallpaper_path" "$HOME/.config/rofi/.current_wallpaper"; then
-        ln_success=true  # Set the flag to true upon successful execution
+# Prefer explicit argument (avoids cache race)
+wallpaper_path=""
+if [[ -n "$image_path" && -f "$image_path" ]]; then
+    wallpaper_path="$image_path"
+else
+    ver="$(ls "$cache_dir" 2>/dev/null | awk '/[0-9]/' | sort -V | tail -n 1)"
+    cache_file="$cache_dir/$ver/$current_monitor"
+    if [ -f "$cache_file" ]; then
+        wallpaper_path=$(grep -v 'Lanczos3' "$cache_file" | head -n 1)
     fi
-    # copy the wallpaper for wallpaper effects
-	cp -r "$wallpaper_path" "$HOME/.config/hypr/wallpaper_effects/.wallpaper_current"
 fi
 
-# Check the flag before executing further commands
-if [ "$ln_success" = true ]; then
-    # execute wallust
-	echo 'about to execute wallust'
-    # execute wallust skipping tty and terminal changes
-    wallust run "$wallpaper_path" -s &
-fi
+[ -n "$wallpaper_path" ] && [ -f "$wallpaper_path" ] || {
+    echo "could not resolve wallpaper path" >&2
+    exit 1
+}
+
+ln -sf "$wallpaper_path" "$HOME/.config/rofi/.current_wallpaper"
+mkdir -p "$HOME/.config/hypr/wallpaper_effects"
+cp -f "$wallpaper_path" "$HOME/.config/hypr/wallpaper_effects/.wallpaper_current"
+
+# Do not background: let the caller see failures
+wallust run "$wallpaper_path" -s
